@@ -1,0 +1,31 @@
+﻿@model EquipmentRental.ViewModels.EquipmentViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на оборудване";
+}
+
+<h1>Редактиране на оборудване</h1>
+
+<form asp-action="Edit" method="post" class="form-box">
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <label>Име</label>
+    <input asp-for="Name" class="form-control" />
+
+    <label>Описание</label>
+    <input asp-for="Description" class="form-control" />
+
+    <label>Налично количество</label>
+    <input asp-for="AvailableQuantity" type="number" class="form-control" />
+
+    <label>URL към снимка</label>
+    <input asp-for="ImageUrl" class="form-control" />
+
+    <label>Състояние</label>
+    <input asp-for="Condition" class="form-control" />
+
+    <button type="submit" class="btn">Запази</button>
+    <a asp-action="AdminIndex" class="btn">Назад</a>
+</form>

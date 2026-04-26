@@ -1,0 +1,47 @@
+﻿@model IEnumerable<EquipmentRental.Models.RentalRequest>
+
+@{
+    ViewData["Title"] = "Моите заявки";
+}
+
+<h1>Моите заявки</h1>
+
+<a asp-controller="Equipment" asp-action="Index" class="btn">Назад към оборудването</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Начална дата</th>
+            <th>Крайна дата</th>
+            <th>Коментар</th>
+            <th>Статус</th>
+            <th>Артикули</th>
+            <th>Действия</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.StartDate.ToShortDateString()</td>
+                <td>@request.EndDate.ToShortDateString()</td>
+                <td>@request.Comment</td>
+                <td>@request.Status</td>
+                <td>
+                    @foreach (var item in request.RentalRequestItems)
+                    {
+                        <div>
+                            @item.EquipmentItem?.Name - @item.Quantity бр.
+                        </div>
+                    }
+                </td>
+                <td>
+                    @if (request.Status == "В изчакване")
+                    {
+                        <a asp-action="Delete" asp-route-id="@request.Id">Изтрий</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

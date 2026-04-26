@@ -1,0 +1,46 @@
+﻿@model IEnumerable<EquipmentRental.Models.EquipmentItem>
+
+@{
+    ViewData["Title"] = "Оборудване";
+}
+
+<h1>Оборудване</h1>
+
+<form asp-action="Index" method="get" class="form-box">
+    <label>Търсене по име</label>
+    <input type="text" name="search" value="@ViewBag.Search" class="form-control" />
+    <button type="submit" class="btn">Търси</button>
+</form>
+
+<a asp-controller="RentalRequests" asp-action="Create" class="btn">Създай заявка</a>
+<a asp-controller="RentalRequests" asp-action="MyRequests" class="btn">Моите заявки</a>
+<a asp-controller="Account" asp-action="Logout" class="btn">Изход</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Снимка</th>
+            <th>Име</th>
+            <th>Описание</th>
+            <th>Количество</th>
+            <th>Състояние</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    @if (!string.IsNullOrWhiteSpace(item.ImageUrl))
+                    {
+                        <img src="@item.ImageUrl" width="100" />
+                    }
+                </td>
+                <td>@item.Name</td>
+                <td>@item.Description</td>
+                <td>@item.AvailableQuantity</td>
+                <td>@item.Condition</td>
+            </tr>
+        }
+    </tbody>
+</table>

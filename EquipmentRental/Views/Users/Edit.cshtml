@@ -1,0 +1,28 @@
+﻿@model EquipmentRental.ViewModels.UserViewModel
+
+@{
+    ViewData["Title"] = "Редактиране на потребител";
+}
+
+<h1>Редактиране на потребител</h1>
+
+<form asp-action="Edit" method="post" class="form-box">
+    <input type="hidden" asp-for="Id" />
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <label>Потребителско име</label>
+    <input asp-for="Username" class="form-control" />
+
+    <label>Парола</label>
+    <input asp-for="Password" class="form-control" />
+
+    <label>Име</label>
+    <input asp-for="FirstName" class="form-control" />
+
+    <label>Фамилия</label>
+    <input asp-for="LastName" class="form-control" />
+
+    <button type="submit" class="btn">Запази</button>
+    <a asp-action="Index" class="btn">Назад</a>
+</form>

@@ -1,0 +1,53 @@
+﻿<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewData["Title"] - Equipment Rental</title>
+    <link rel="stylesheet" href="~/css/site.css" />
+</head>
+<body>
+    <header>
+        <nav>
+                <a asp-controller="Home" asp-action="Index">Начало</a>
+            @{
+                var username = Context.Session.GetString("Username");
+                var role = Context.Session.GetString("Role");
+            }
+
+            @if (string.IsNullOrEmpty(username))
+            {
+                <a asp-controller="Account" asp-action="Login">Вход</a>
+                <a asp-controller="Account" asp-action="Register">Регистрация</a>
+            }
+            else
+            {
+                <span style="color:white; margin-right:20px;">
+                    Здравей, @username
+                </span>
+
+                @if (role == "Admin")
+                {
+                    <a asp-controller="Admin" asp-action="Index">Админ панел</a>
+                    <a asp-controller="Users" asp-action="Index">Потребители</a>
+                    <a asp-controller="Equipment" asp-action="AdminIndex">Оборудване</a>
+                    <a asp-controller="RentalRequests" asp-action="AdminIndex">Заявки</a>
+                }
+                else
+                {
+                    <a asp-controller="Equipment" asp-action="Index">Оборудване</a>
+                    <a asp-controller="RentalRequests" asp-action="Create">Нова заявка</a>
+                    <a asp-controller="RentalRequests" asp-action="MyRequests">Моите заявки</a>
+                }
+
+                <a asp-controller="Account" asp-action="Logout">Изход</a>
+            }
+        </nav>
+    </header>
+
+    <main class="container">
+        @RenderBody()
+    </main>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

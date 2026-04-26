@@ -1,0 +1,50 @@
+﻿@{
+    ViewData["Title"] = "Начало";
+}
+
+<section class="hero">
+    <div class="hero-content">
+        <h1>Equipment Rental</h1>
+        <p>
+            Уеб система за разглеждане, заявяване и управление на оборудване.
+        </p>
+
+        <div class="hero-buttons">
+            <a asp-controller="Account" asp-action="Login" class="btn big-btn">Вход</a>
+            <a asp-controller="Account" asp-action="Register" class="btn secondary-btn">Регистрация</a>
+        </div>
+    </div>
+</section>
+
+<section class="features">
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=600" />
+        <h2>Разглеждане на оборудване</h2>
+        <p>Потребителите могат лесно да разглеждат налични артикули.</p>
+    </div>
+
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=600" />
+        <h2>Създаване на заявки</h2>
+        <p>Всяка заявка може да съдържа един или повече артикули.</p>
+    </div>
+
+    <div class="feature-card">
+        <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=600" />
+        <h2>Административен панел</h2>
+        <p>Администраторът управлява потребители, оборудване и заявки.</p>
+    </div>
+</section>
+
+<section class="info-section">
+    <h2>Основни възможности</h2>
+
+    <div class="info-grid">
+        <div>✔ Login и регистрация</div>
+        <div>✔ Роли Admin и User</div>
+        <div>✔ Управление на оборудване</div>
+        <div>✔ Заявки с много артикули</div>
+        <div>✔ Статуси на заявки</div>
+        <div>✔ Трислойна архитектура</div>
+    </div>
+</section>

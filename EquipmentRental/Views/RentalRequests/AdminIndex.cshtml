@@ -1,0 +1,61 @@
+﻿@model IEnumerable<EquipmentRental.Models.RentalRequest>
+
+@{
+    ViewData["Title"] = "Всички заявки";
+}
+
+<h1>Всички заявки</h1>
+
+@if (TempData["Error"] != null)
+{
+    <p class="text-danger">@TempData["Error"]</p>
+}
+
+<a asp-controller="Admin" asp-action="Index" class="btn">Назад</a>
+
+<table>
+    <thead>
+        <tr>
+            <th>Потребител</th>
+            <th>Период</th>
+            <th>Коментар</th>
+            <th>Артикули</th>
+            <th>Статус</th>
+            <th>Промяна</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var request in Model)
+        {
+            <tr>
+                <td>@request.User?.Username</td>
+                <td>
+                    @request.StartDate.ToShortDateString()
+                    -
+                    @request.EndDate.ToShortDateString()
+                </td>
+                <td>@request.Comment</td>
+                <td>
+                    @foreach (var item in request.RentalRequestItems)
+                    {
+                        <div>@item.EquipmentItem?.Name - @item.Quantity бр.</div>
+                    }
+                </td>
+                <td>@request.Status</td>
+                <td>
+                    <form asp-action="ChangeStatus" method="post">
+                        <input type="hidden" name="id" value="@request.Id" />
+
+                        <select name="status" class="form-control">
+                            <option value="В изчакване">В изчакване</option>
+                            <option value="Одобрена">Одобрена</option>
+                            <option value="Отказана">Отказана</option>
+                        </select>
+
+                        <button type="submit" class="btn">Запази</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

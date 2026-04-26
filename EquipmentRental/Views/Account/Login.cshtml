@@ -1,0 +1,24 @@
+﻿@model EquipmentRental.ViewModels.LoginViewModel
+
+@{
+    ViewData["Title"] = "Вход";
+}
+
+<h1>Вход в системата</h1>
+
+<form asp-action="Login" method="post" class="form-box">
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <label>Потребителско име</label>
+    <input asp-for="Username" class="form-control" />
+
+    <label>Парола</label>
+    <input asp-for="Password" type="password" class="form-control" />
+
+    <button type="submit" class="btn">Вход</button>
+</form>
+
+<p>
+    Нямате профил?
+    <a asp-action="Register">Регистрация</a>
+</p>

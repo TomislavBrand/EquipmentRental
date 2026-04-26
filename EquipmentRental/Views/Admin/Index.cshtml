@@ -1,0 +1,33 @@
+﻿@{
+    ViewData["Title"] = "Администратор";
+}
+
+<h1>Начална страница на администратора</h1>
+
+<div class="dashboard">
+    <div class="card">
+        <h2>@ViewBag.UsersCount</h2>
+        <p>Потребители</p>
+    </div>
+
+    <div class="card">
+        <h2>@ViewBag.EquipmentCount</h2>
+        <p>Артикули оборудване</p>
+    </div>
+
+    <div class="card">
+        <h2>@ViewBag.RequestsCount</h2>
+        <p>Заявки</p>
+    </div>
+
+    <div class="card">
+        <h2>@ViewBag.PendingRequestsCount</h2>
+        <p>Заявки в изчакване</p>
+    </div>
+</div>
+
+<hr />
+
+<a asp-controller="Users" asp-action="Index" class="btn">Управление на потребители</a>
+<a asp-controller="Equipment" asp-action="AdminIndex" class="btn">Управление на оборудване</a>
+<a asp-controller="RentalRequests" asp-action="AdminIndex" class="btn">Всички заявки</a>
